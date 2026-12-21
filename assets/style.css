@@ -141,6 +141,7 @@ footer img { border-radius: 50%; }
   .post .plot,.home .plot { padding-top: 104px; }
   .home header.site .brand { display: none; }
   .home .plot { padding-top: 64px; }
+  .home .plot h1 { font-size: min(2.3rem,9.6vw); }
   .in { padding-inline: 18px; }
   .who { grid-template-columns: 1fr; }
   .lede { font-size: 1.12rem; }
