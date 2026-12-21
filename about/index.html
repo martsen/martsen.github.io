@@ -18,8 +18,14 @@ description: Антон Марцен — опыт работы, выступле
 <section class="cv">
 <h2>Выступления и подкасты</h2>
 <ul class="posts">
-{%- for p in site.tags["Публичные выступления"] %}
-<li><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="meta">{{ p.date | date: "%Y" }}</span></li>
+{%- assign last = site.time | date: "%Y" | plus: 0 -%}
+{%- for y in (2013..last) reversed -%}
+{%- for t in site.data.talks -%}{%- if t.year == y %}
+<li><span><a href="{{ t.url }}">{{ t.title | escape }}</a>{% if t.note %}<br><span class="meta">{{ t.note | escape }}</span>{% endif %}</span><span class="meta">{{ y }}</span></li>
+{%- endif -%}{%- endfor -%}
+{%- for p in site.tags["Публичные выступления"] -%}{%- assign py = p.date | date: "%Y" | plus: 0 -%}{%- if py == y %}
+<li><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="meta">{{ y }}</span></li>
+{%- endif -%}{%- endfor -%}
 {%- endfor %}
 </ul>
 </section>
