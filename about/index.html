@@ -1,0 +1,29 @@
+---
+layout: default
+title: Обо мне
+description: Антон Марцен — опыт работы, выступления, подкасты и контакты.
+---
+<h1>Обо мне</h1>
+<div class="about"><p>{% include bio.html %}</p></div>
+<section class="cv">
+<h2>Опыт</h2>
+{% for j in site.data.jobs %}
+<div class="job"><h3>{{ j.company }}</h3><div>
+{%- for r in j.roles %}
+<div class="role"><p class="meta">{{ r.years }}</p><p><b>{{ r.title }}</b></p><p>{{ r.text }}</p></div>
+{%- endfor %}
+</div></div>
+{% endfor %}
+</section>
+<section class="cv">
+<h2>Выступления и подкасты</h2>
+<ul class="posts">
+{%- for p in site.tags["Публичные выступления"] %}
+<li><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="meta">{{ p.date | date: "%Y" }}</span></li>
+{%- endfor %}
+</ul>
+</section>
+<section class="cv">
+<h2>Связаться</h2>
+<p>Позвать на выступление, в подкаст или обсудить работу: в Telegram <a href="https://t.me/martsen">@martsen</a> или в <a href="https://www.linkedin.com/in/martsen-anton/">LinkedIn</a>.</p>
+</section>
