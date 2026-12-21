@@ -1,0 +1,13 @@
+{%- comment -%} Текст заметки: описания картинок из _data/alt.json и якоря для оглавления {%- endcomment -%}
+{%- capture body -%}
+{%- assign chunks = content | split: "<img " -%}
+{%- for c in chunks -%}
+{%- if forloop.first -%}{{ c }}{%- else -%}
+{%- assign src = c | split: 'src="' | slice: 1, 1 | first | split: '"' | first -%}
+{%- assign alt = site.data.alt[src] | escape -%}
+{%- if alt != "" -%}{%- capture attr -%}alt="{{ alt }}"{%- endcapture -%}<img {{ c | replace_first: 'alt=""', attr }}{%- else -%}<img {{ c }}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign parts = body | split: "<h2>" -%}
+{%- for s in parts -%}{%- if forloop.first -%}{{ s }}{%- else -%}<h2 id="s{{ forloop.index0 }}">{{ s }}{%- endif -%}{%- endfor -%}

@@ -1,0 +1,2 @@
+{%- assign rest = true -%}{%- for t in p.tags -%}{%- if site.tags[t].size > 1 -%}{%- assign rest = false -%}{%- endif -%}{%- endfor -%}
+data-item data-tags="{{ p.tags | join: '|' }}{% if rest %}|Остальное{% endif %}" data-year="{{ p.date | date: '%Y' }}"{% if p.favourite %} data-fav="1"{% endif %} data-d="{{ p.description | escape }}"

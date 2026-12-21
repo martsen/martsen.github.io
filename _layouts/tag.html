@@ -2,7 +2,10 @@
 layout: default
 ---
 <h1>{{ page.title | escape }}</h1>
-{% if page.description %}<p class="intro">{{ page.description | escape }}</p>{% endif %}
-{% assign tagged = site.tags[page.tag] %}
-{% include list.html posts=tagged %}
+{% if page.description %}<p class="about">{{ page.description | escape }}</p>{% endif %}
+<ul class="posts">
+{%- for p in site.tags[page.tag] %}
+  <li><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="meta">{% include date.html date=p.date %}</span></li>
+{%- endfor %}
+</ul>
 <p><a href="/tags/">Все темы</a></p>

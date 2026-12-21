@@ -1,0 +1,7 @@
+{%- assign parts = content | split: "<h2>" -%}
+{%- if parts.size > 4 -%}
+<details class="toc" open><summary>В этой заметке</summary><ol>
+{%- for s in parts offset:1 -%}{%- assign t = s | split: "</h2>" | first | strip_html -%}<li><a href="#s{{ forloop.index }}">{{ t }}</a></li>{%- endfor -%}
+</ol></details>
+<script>if(matchMedia('(max-width:1099px)').matches)document.querySelector('.toc').open=false</script>
+{%- endif -%}

@@ -1,12 +1,32 @@
 ---
 layout: default
 ---
-<p class="intro">{{ site.tagline }}</p>
-{% assign fav = site.posts | where: "favourite", true %}
-<h2 id="selected">Избранное</h2>
-{% include list.html posts=fav %}
+{% assign last = site.time | date: "%Y" | plus: 0 %}
+<section class="plot"><div class="in">
+<h1>Product <i>×</i> Science</h1>
+<div class="who"><p class="lede">{{ site.tagline }}</p><p class="bio">{% include bio.html %}</p></div>
+<p class="read" id="read">Каждый крестик — заметка. Красным отмечено избранное.</p>
+<table>
+<caption class="vh">Заметки по темам и годам</caption>
+<thead><tr><td></td>{% for y in (2013..last) %}<th scope="col"><button data-yr="{{ y }}" aria-label="{{ y }}"><span class="yy">20</span>{{ y | modulo: 100 }}</button></th>{% endfor %}</tr></thead>
+<tbody>
+{%- comment -%} Темы с двумя и более заметками, от крупных к мелким; остальное собирает последняя строка {%- endcomment -%}
+{%- for k in (2..60) reversed -%}{%- for t in site.tags -%}{%- if t[1].size == k %}
+{% assign name = t[0] %}{% assign tagged = t[1] %}{% include row.html name=name posts=tagged %}
+{%- endif -%}{%- endfor -%}{%- endfor %}
+{% include row.html name="Остальное" posts=site.posts rest=true %}
+</tbody>
+</table>
+</div></section>
+<section class="in finder" id="list">
+<div class="bar"><input id="q" type="search" placeholder="Найти заметку" aria-label="Найти заметку"><button data-favs>Избранное</button><button id="reset" hidden>Показать все</button><p id="count" role="status"></p></div>
 {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-{% for y in years %}
-<h2 id="y{{ y.name }}">{{ y.name }}</h2>
-{% include list.html posts=y.items noyear=true %}
+{% for y in years %}<div class="year" data-group><h2>{{ y.name }}</h2><ul>
+{%- for p in y.items %}
+<li {% include item.html %}><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="meta">{{ p.tags | join: ", " }}</span></li>
+{%- endfor %}
+</ul></div>
 {% endfor %}
+</section>
+<noscript><style>.bar{display:none}.plot button{pointer-events:none}</style></noscript>
+<script src="/assets/matrix.js" defer></script>

@@ -1,8 +1,0 @@
-<ul class="posts">
-{%- for p in include.posts %}
-  <li>
-    <a href="{{ p.url }}">{{ p.title | escape }}</a>
-    <span class="meta">{% include date.html date=p.date noyear=include.noyear %}</span>
-  </li>
-{%- endfor %}
-</ul>

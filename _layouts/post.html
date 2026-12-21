@@ -2,14 +2,30 @@
 layout: default
 ---
 <article>
-  <h1>{{ page.title | escape }}</h1>
-  <p class="meta">{% include date.html date=page.date %}</p>
-  <div class="text">
-{{ content }}
+  <header class="plot"><div class="in">
+    <p class="coord">{% if page.tags.size > 0 %}{% include tags.html tags=page.tags %} <i>×</i> {% endif %}{% include date.html date=page.date %}</p>
+    <h1>{{ page.title | escape }}</h1>
+  </div></header>
+  <div class="in cols">
+    <aside>{% include toc.html %}</aside>
+    <div class="text">
+{% include body.html %}
+    </div>
   </div>
-  {% if page.tags.size > 0 %}<p class="tags">{% include tags.html tags=page.tags %}</p>{% endif %}
 </article>
-<nav class="around">
+{% assign topic = page.tags | first %}
+{% if topic and site.tags[topic].size > 1 %}
+<section class="more in">
+  <h2>Ещё по теме «{{ topic }}»</h2>
+  <ul>
+  {%- assign shown = 0 -%}
+  {%- for p in site.tags[topic] -%}{%- if p.url != page.url and shown < 4 -%}{%- assign shown = shown | plus: 1 %}
+    <li><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="meta">{{ p.date | date: "%Y" }}</span></li>
+  {%- endif -%}{%- endfor %}
+  </ul>
+</section>
+{% endif %}
+<nav class="around in" aria-label="Соседние заметки">
   {% if page.previous %}<a href="{{ page.previous.url }}"><small>Раньше</small>{{ page.previous.title | escape }}</a>{% endif %}
   {% if page.next %}<a class="next" href="{{ page.next.url }}"><small>Позже</small>{{ page.next.title | escape }}</a>{% endif %}
 </nav>

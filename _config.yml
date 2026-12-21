@@ -28,6 +28,9 @@ feed:
   posts_limit: 20
 
 defaults:
+  # Картинка для соцсетей у страниц и заметок без своей
+  - scope: { path: "" }
+    values: { image: /assets/og.png }
   - scope: { path: "", type: posts }
     values: { layout: post }
 

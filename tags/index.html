@@ -4,10 +4,7 @@ title: Темы
 ---
 <h1>Темы</h1>
 <ul class="topics">
-{%- for t in site.data.tags %}
-  {%- assign name = t[0] %}
-  {%- assign tagged = site.tags[name] %}
-  {%- assign n = tagged.size %}
-  {%- if n and n > 0 %}<li><a href="/tags/{{ t[1] }}/">{{ name }}</a> <span class="meta">{{ n }}</span></li>{% endif %}
-{%- endfor %}
+{%- for k in (1..60) reversed %}{% for t in site.data.tags %}{% assign name = t[0] %}{% assign tagged = site.tags[name] %}{% if tagged and tagged.size == k %}
+  <li><a href="/tags/{{ t[1] }}/">{{ name }}</a> <span class="meta">{{ k }}</span></li>
+{%- endif %}{% endfor %}{% endfor %}
 </ul>

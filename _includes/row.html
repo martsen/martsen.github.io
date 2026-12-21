@@ -1,0 +1,16 @@
+<tr><th scope="row"><button data-tag="{{ include.name }}">{{ include.name }}</button></th>
+{%- for y in (2013..last) -%}
+{%- assign n = 0 -%}
+{%- capture marks -%}
+{%- for p in include.posts -%}
+{%- assign py = p.date | date: "%Y" | plus: 0 -%}
+{%- if py == y -%}
+{%- assign show = true -%}
+{%- if include.rest -%}{%- for t in p.tags -%}{%- if site.tags[t].size > 1 -%}{%- assign show = false -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if show -%}{%- assign n = n | plus: 1 -%}<i data-u="{{ p.url }}"{% if p.favourite %} class="fav"{% endif %} data-t="{{ p.title | escape }}"></i>{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+<td>{% if n > 0 %}<button tabindex="-1" data-tag="{{ include.name }}" data-y="{{ y }}" aria-label="{{ include.name }}, {{ y }}, заметок: {{ n }}">{{ marks }}</button>{% endif %}</td>
+{%- endfor -%}
+</tr>
