@@ -6,7 +6,7 @@
 <main id="main">
 {{ content }}
 </main>
-<footer class="site in"><img src="/assets/userpic.jpg" width="40" height="40" alt=""><p>© {{ site.author.name }}, 2013–{{ site.time | date: "%Y" }}</p></footer>
+<footer class="site in">{% unless page.layout == 'post' %}<img src="/assets/userpic.jpg" width="40" height="40" alt="">{% endunless %}<p>© {{ site.author.name }}, 2013–{{ site.time | date: "%Y" }}</p></footer>
 {% if site.yandex_metrika and jekyll.environment == "production" %}{% include metrika.html %}
 <script src="/assets/goals.js?v={{ site.time | date: '%s' }}" data-id="{{ site.yandex_metrika }}" defer></script>{% endif %}
 </body>
