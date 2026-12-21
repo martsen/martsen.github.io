@@ -1,0 +1,8 @@
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+{% if page.description %}<p class="intro">{{ page.description | escape }}</p>{% endif %}
+{% assign tagged = site.tags[page.tag] %}
+{% include list.html posts=tagged %}
+<p><a href="/tags/">Все темы</a></p>

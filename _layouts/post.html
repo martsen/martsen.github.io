@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta">{% include date.html date=page.date %}</p>
+  <div class="text">
+{{ content }}
+  </div>
+  {% if page.tags.size > 0 %}<p class="tags">{% include tags.html tags=page.tags %}</p>{% endif %}
+</article>
+<nav class="around">
+  {% if page.previous %}<a href="{{ page.previous.url }}"><small>Раньше</small>{{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a class="next" href="{{ page.next.url }}"><small>Позже</small>{{ page.next.title | escape }}</a>{% endif %}
+</nav>

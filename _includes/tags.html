@@ -1,0 +1,4 @@
+{%- for t in include.tags -%}
+{%- assign slug = site.data.tags[t] -%}
+{%- if slug %}<a class="tag" href="/tags/{{ slug }}/">{{ t }}</a>{% else %}<span class="tag">{{ t }}</span>{% endif %}{% unless forloop.last %} {% endunless -%}
+{%- endfor -%}
