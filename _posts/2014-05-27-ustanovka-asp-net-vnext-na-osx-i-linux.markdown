@@ -42,7 +42,7 @@ sudo certmgr -ssl -m https://nuget.org</code></pre>
 
 После всего вышепроделанного, запустите `mono --version`. Вы должны увидеть версию Mono 3.4.1 или новее. На версии 3.4.0 вы не сможете запустить приложения. Они буду падать с ошибкой `Could not load type 'System.Reflection.Internal.MemoryMappedFileBlock' from assembly...`
 
-![](https://habrastorage.org/files/f69/80f/445/f6980f445431418bab5fdeae5e57dbf4.png)
+![](/pictures/vnext-2014-1.png)
 
 Если у вас не получилось, то проверьте переменную среды `$PATH`.
 
@@ -92,15 +92,15 @@ public class Program
 
 Введите `kpm restore -s https://www.myget.org/F/aspnetvnext/`.  Эта команда восстановит все необходимые зависимости, которые прописаны в `project.json`, а именно `System.Console`.
 
-![](https://habrastorage.org/files/758/00e/41d/75800e41dd4e467cbbe3519dcafb8c0e.png)
+![](/pictures/vnext-2014-2.png)
 
 После этого введите `k run.`
 
-![](https://habrastorage.org/files/ee8/7c4/272/ee87c4272f2449bca5b0a2df8e8eb7f0.png)
+![](/pictures/vnext-2014-3.png)
 
 Процесс отладки можно включить при помощи ключа `export KRE_TRACE=1`.
 
-![](https://habrastorage.org/files/0b1/acc/d1f/0b1accd1fe0047b3ba6a5227318ab5c8.png)
+![](/pictures/vnext-2014-4.png)
 
 ### Вместо заключения
 
