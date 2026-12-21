@@ -7,7 +7,7 @@ author:
   name: Антон Марцен
 lang: ru
 locale: ru_RU
-url: https://martsen.github.io
+url: https://pxs.md
 timezone: Europe/Moscow
 permalink: /all/:title/
 markdown: kramdown
