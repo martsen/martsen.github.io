@@ -62,6 +62,9 @@ header nav a[aria-current] { text-decoration: none; }
 .home .plot h1 { font: 700 clamp(2.3rem,8.4vw,6.4rem)/1 var(--cap); letter-spacing: -.045em; margin: .25em 0 .3em; white-space: nowrap; }
 .who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 56px; max-width: 960px; }
 .lede { font: 700 1.3rem/1.35 var(--cap); margin: 0; }
+.bio p { margin: 0; }
+.bio ul { list-style: none; display: flex; gap: 0 24px; margin: 0; padding: 0; }
+.bio li a { display: inline-block; padding: 10px 0; }
 .bio { margin: 0; color: var(--ink); font-size: 1.02rem; line-height: 1.5; }
 .read { margin: 44px 0 8px; font: 700 1.02rem/1.4 var(--cap); min-height: 1.5em; }
 .plot table { width: 100%; table-layout: fixed; margin-bottom: 44px; }
@@ -129,6 +132,7 @@ pre { background: var(--paper); padding: 16px; }
 footer.site { display: flex; gap: 14px; align-items: center; padding-block: 64px 40px; color: var(--mut); }
 footer img { border-radius: 50%; }
 @media(max-width:1099px) {
+  .yy { display: none; }
   .cols { grid-template-columns: minmax(0,690px); justify-content: center; }
   .text { grid-column: 1; }
   .toc { position: static; max-height: none; margin-bottom: 28px; font-size: 1.05rem; }
@@ -142,7 +146,6 @@ footer img { border-radius: 50%; }
   .lede { font-size: 1.12rem; }
   .read { margin-top: 28px; }
   .plot thead td { width: 112px; }
-  .yy { display: none; }
   .plot th button { font-size: .88rem; overflow: hidden; text-overflow: ellipsis; }
   .plot thead button { font-size: .72rem; }
   .plot td button { gap: 1px; }
@@ -154,4 +157,8 @@ footer img { border-radius: 50%; }
   .cols { padding-top: 26px; }
   .topics { columns: 1; }
   .page main { padding: 10px 18px; }
+}
+@media(max-width:360px) {
+  .plot thead td { width: 84px; }
+  .plot thead button { font-size: .62rem; }
 }

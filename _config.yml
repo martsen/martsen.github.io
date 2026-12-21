@@ -5,6 +5,9 @@ description: >-
   как с их помощью создавать сложные технологические продукты.
 author:
   name: Антон Марцен
+  links:
+    - { name: Telegram, url: "https://t.me/product_science" }
+    - { name: LinkedIn, url: "https://www.linkedin.com/in/martsen-anton/" }
 lang: ru
 locale: ru_RU
 url: https://pxs.md
