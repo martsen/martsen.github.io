@@ -89,10 +89,10 @@ header nav a[aria-current] { text-decoration: none; }
 #count { margin: 0; color: var(--mut); }
 .year { display: grid; grid-template-columns: 200px 1fr; padding: 20px 0; }
 .year h2 { font: 700 1.5rem/1.3 var(--cap); margin: 0; letter-spacing: -.02em; }
-.year ul,.more ul,.posts,.topics { list-style: none; padding: 0; margin: 0; }
+.year ul,.more ul,.start ul,.posts,.topics { list-style: none; padding: 0; margin: 0; }
 .year li,.more li,.posts li { display: grid; grid-template-columns: 1fr 250px; gap: 2px 28px; padding: 6px 0; line-height: 1.4; }
-.year a,.more a,.posts a,.around a,.topics a { color: var(--ink); text-decoration-color: var(--bold); }
-.year a:hover,.more a:hover,.posts a:hover,.around a:hover,.topics a:hover { color: var(--link); text-decoration-color: currentColor; }
+.year a,.more a,.start a,.posts a,.around a,.topics a { color: var(--ink); text-decoration-color: var(--bold); }
+.year a:hover,.more a:hover,.start a:hover,.posts a:hover,.around a:hover,.topics a:hover { color: var(--link); text-decoration-color: currentColor; }
 .year li[data-fav] a { color: var(--red); }
 .meta { color: var(--mut); font-size: .92rem; }
 .post .plot .in { padding-block: 40px 44px; }
@@ -119,6 +119,14 @@ blockquote>:first-child { margin-top: 0; }
 blockquote>:last-child { margin-bottom: 0; }
 .text td,.text th { padding: 9px 16px 9px 0; border-bottom: 1px solid var(--bold); }
 pre { background: var(--paper); padding: 16px; }
+.start { padding-top: 48px; }
+.start h2 { font: 700 1.5rem/1.3 var(--cap); letter-spacing: -.02em; margin: 0 0 20px; }
+.start h3 { font: 700 1.05rem/1.3 var(--cap); margin: 0 0 6px; }
+.start li { padding: 7px 0; line-height: 1.4; }
+.sets { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px 48px; }
+.author { display: grid; grid-template-columns: 72px minmax(0,600px); gap: 18px; padding-top: 56px; line-height: 1.5; }
+.author img { border-radius: 50%; }
+.author p { margin: 0 0 .5em; }
 .more { padding-top: 64px; }
 .more h2 { font: 700 1.3rem var(--cap); }
 .around { display: flex; justify-content: space-between; gap: 32px; padding-top: 44px; line-height: 1.4; }
@@ -143,7 +151,7 @@ footer img { border-radius: 50%; }
   .home .plot { padding-top: 64px; }
   .home .plot h1 { font-size: min(2.3rem,9.6vw); }
   .in { padding-inline: 18px; }
-  .who { grid-template-columns: 1fr; }
+  .who,.sets { grid-template-columns: 1fr; }
   .lede { font-size: 1.12rem; }
   .read { margin-top: 28px; }
   .plot thead td { width: 112px; }

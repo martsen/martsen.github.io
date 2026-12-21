@@ -19,6 +19,7 @@ layout: default
 </tbody>
 </table>
 </div></section>
+{% include start.html %}
 <section class="in finder" id="list">
 <div class="bar"><input id="q" type="search" placeholder="Найти заметку" aria-label="Найти заметку"><button data-favs>Избранное</button><button id="reset" hidden>Показать все</button><p id="count" role="status"></p></div>
 {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}

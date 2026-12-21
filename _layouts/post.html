@@ -13,6 +13,7 @@ layout: default
     </div>
   </div>
 </article>
+{% include author.html %}
 {% assign topic = page.tags | first %}
 {% if topic and site.tags[topic].size > 1 %}
 <section class="more in">

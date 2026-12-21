@@ -1,0 +1,12 @@
+<section class="start in" aria-labelledby="start">
+<h2 id="start">С чего начать</h2>
+<div class="sets">
+{%- for s in site.data.start %}
+<div><h3>{{ s.title }}</h3><ul>
+{%- for slug in s.posts %}{% capture u %}/all/{{ slug }}/{% endcapture %}{% assign p = site.posts | where: "url", u | first %}{% if p %}
+<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>
+{%- endif %}{% endfor %}
+</ul></div>
+{%- endfor %}
+</div>
+</section>

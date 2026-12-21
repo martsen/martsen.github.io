@@ -1,0 +1,7 @@
+# Подборки «С чего начать» на главной. В posts — адреса заметок из /all/<адрес>/
+- title: Метрики и исследования
+  posts: [ux-metrics-guide, quant-user-research, product-research-atlassian, just-noticeable-difference]
+- title: ИИ и безопасность
+  posts: [embodied-ai-eai-safety, levels-of-driving-automation, willingness-to-delegate, trisigma-webinar-analytics-for-autonomous-vehicles]
+- title: Карьера
+  posts: [staff-archetypes, who-is-analyst, fundamental-skills-for-engineering-manager, future-of-product-roles]
