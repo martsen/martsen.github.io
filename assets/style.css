@@ -112,8 +112,6 @@ aside { font-size: .94rem; line-height: 1.35; }
 .picture,.video,.table { margin: 2em 0; }
 .text img { background: #fff; }
 .caption { color: var(--mut); font-size: .98rem; line-height: 1.4; margin-top: .7em; }
-.loud { font: 700 1.4rem/1.4 var(--cap); letter-spacing: -.015em; margin: 1.5em 0; }
-.lead { font-size: 1.3rem; line-height: 1.45; }
 blockquote { margin: 1.6em 0; padding: 18px 24px; background: var(--paper); }
 blockquote>:first-child { margin-top: 0; }
 blockquote>:last-child { margin-bottom: 0; }
